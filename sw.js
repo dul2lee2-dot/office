@@ -1,5 +1,5 @@
 /* 영미 비서실 — 오프라인 껍데기 + 최신 데이터 우선 */
-var CACHE = 'ym-office-v1';
+var CACHE = 'ym-office-v2';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
