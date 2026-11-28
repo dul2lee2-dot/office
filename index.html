@@ -505,6 +505,7 @@ function boot(data){
   renderHeader();
   renderPins();
   renderPeople();
+  seedDirectives();
   renderDirectives();
   renderTimetable();
   renderTodos();
@@ -663,9 +664,16 @@ function renderPeople(){
   });
 }
 
-/* 지시사항 (이 기기 저장) */
+/* 지시사항 (이 기기 저장 · 처음 열 때 데이터의 지시로 한 번 채움) */
 var dKey='ym-office-directives';
-var directives=S.get(dKey,[]);
+var directives=S.get(dKey,null);
+function seedDirectives(){
+  if(directives!==null)return;
+  directives=((D&&D.directives)||[]).map(function(d,i){
+    return {id:'sd'+i+'-'+Math.random().toString(36).slice(2,6),text:d.text,at:d.at||''};
+  });
+  S.set(dKey,directives);
+}
 function renderDirectives(){
   var dList=document.getElementById('directiveList');
   if(!dList)return;
